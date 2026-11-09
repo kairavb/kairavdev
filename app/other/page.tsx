@@ -137,6 +137,7 @@ function CadAchievements() {
 function CadCertifications() {
   const certs = [
     "Harvard CS50x — Introduction to Computer Science (10 problem sets + final project)",
+    "IBM — Certified Node.js Developer",
     "TakeUForward DSA Course & A2Z Sheet",
   ];
 

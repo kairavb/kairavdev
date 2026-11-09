@@ -1088,16 +1088,47 @@ function CadEducation() {
   );
 }
 
+const FEATURED_PROJECTS = new Set([
+  "Cloud-Native AI Deployment Platform",
+  "Scalable URL Shortening Service",
+  "SpotterAI — Fleet Safety",
+  "Server Pulse",
+]);
+
+/* Colorful "BEST" highlight for featured projects */
+function BestBadge() {
+  return (
+    <span
+      style={{
+        alignItems: "center",
+        background: "linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6)",
+        borderRadius: "3px",
+        color: "#ffffff",
+        display: "inline-flex",
+        fontSize: "8px",
+        fontWeight: 700,
+        gap: "3px",
+        letterSpacing: "0.08em",
+        padding: "3px 7px",
+        whiteSpace: "nowrap",
+      }}
+    >
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+      BEST
+    </span>
+  );
+}
+
 const projectCardMeta: Record<string, { brandColor: string; bgGradient: string; stars: string }> = {
   "Cloud-Native AI Deployment Platform": {
     brandColor: "#059669",
     bgGradient: "linear-gradient(135deg, rgba(5, 150, 105, 0.16) 0%, rgba(6, 78, 59, 0.22) 100%)",
-    stars: "",
+    stars: "BEST",
   },
   "Scalable URL Shortening Service": {
     brandColor: "#0284c7",
     bgGradient: "linear-gradient(135deg, rgba(2, 132, 199, 0.16) 0%, rgba(12, 74, 110, 0.22) 100%)",
-    stars: "",
+    stars: "BEST",
   },
   "Linux Command-Line Assistant": {
     brandColor: "#06b6d4",
@@ -1512,6 +1543,7 @@ function CadProjects() {
                           >
                             {prj.status}
                           </span>
+                          {FEATURED_PROJECTS.has(prj.name) && <BestBadge />}
                         </div>
                         <span style={{ color: "var(--nav-link)", fontSize: "9px", letterSpacing: "0.05em" }}>{prj.id}</span>
                       </div>
@@ -1918,49 +1950,6 @@ function CadGithubChart() {
           <span>{totalContributions !== null ? `${totalContributions} contributions in the last year` : "Contributions in the last year"}</span>
         </div>
 
-        {/* CAD Hatching Symbol Legend & Spec Callouts */}
-        <div
-          style={{
-            borderTop: "1px dashed var(--line-stroke)",
-            display: "grid",
-            gap: "8px",
-            gridTemplateColumns: "repeat(auto-fit, minmax(125px, 1fr))",
-            marginTop: "10px",
-            paddingTop: "10px",
-          }}
-        >
-          {/* No activity */}
-          <div style={{ alignItems: "center", backgroundColor: "var(--background)", border: "1px solid var(--line-stroke)", borderRadius: "3px", display: "flex", gap: "8px", padding: "6px 8px" }}>
-            <svg width="14" height="14">
-              <rect width="14" height="14" rx="2" fill="none" stroke="var(--foreground)" strokeWidth="1" opacity="0.4" />
-            </svg>
-            <span style={{ color: "var(--foreground)", fontSize: "10px", fontWeight: 600 }}>No activity</span>
-          </div>
-
-          {/* 1–3 commits */}
-          <div style={{ alignItems: "center", backgroundColor: "var(--background)", border: "1px solid var(--line-stroke)", borderRadius: "3px", display: "flex", gap: "8px", padding: "6px 8px" }}>
-            <svg width="14" height="14">
-              <rect width="14" height="14" rx="2" fill="url(#cad-hatch-2)" stroke="var(--foreground)" strokeWidth="1" />
-            </svg>
-            <span style={{ color: "var(--foreground)", fontSize: "10px", fontWeight: 600 }}>1–3 commits</span>
-          </div>
-
-          {/* 4–7 commits */}
-          <div style={{ alignItems: "center", backgroundColor: "var(--background)", border: "1px solid var(--line-stroke)", borderRadius: "3px", display: "flex", gap: "8px", padding: "6px 8px" }}>
-            <svg width="14" height="14">
-              <rect width="14" height="14" rx="2" fill="url(#cad-hatch-3)" stroke="var(--foreground)" strokeWidth="1" />
-            </svg>
-            <span style={{ color: "var(--foreground)", fontSize: "10px", fontWeight: 600 }}>4–7 commits</span>
-          </div>
-
-          {/* 8+ commits */}
-          <div style={{ alignItems: "center", backgroundColor: "var(--background)", border: "1px solid var(--line-stroke)", borderRadius: "3px", display: "flex", gap: "8px", padding: "6px 8px" }}>
-            <svg width="14" height="14">
-              <rect width="14" height="14" rx="2" fill="url(#cad-hatch-4)" stroke="var(--foreground)" strokeWidth="1" opacity="0.9" />
-            </svg>
-            <span style={{ color: "var(--foreground)", fontSize: "10px", fontWeight: 600 }}>8+ commits</span>
-          </div>
-        </div>
       </div>
 
       {/* Custom Tooltip — rendered outside scroll container to avoid clipping */}
@@ -2718,6 +2707,37 @@ export default function Page() {
               >
                 <LinkedinIcon />
                 <span>LinkedIn</span>
+              </a>
+
+              {/* Stack Overflow */}
+              <a
+                href="https://stackoverflow.com/users/11082590/kairav"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  alignItems: "center",
+                  backgroundColor: "var(--background)",
+                  border: "1px solid var(--line-stroke)",
+                  borderRadius: "4px",
+                  color: "var(--foreground)",
+                  display: "flex",
+                  fontSize: "11px",
+                  gap: "6px",
+                  padding: "5px 10px",
+                  textDecoration: "none",
+                  transition: "all 0.2s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = "var(--line-stroke-accent)";
+                  e.currentTarget.style.backgroundColor = "var(--line-fill-accent)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = "var(--line-stroke)";
+                  e.currentTarget.style.backgroundColor = "var(--background)";
+                }}
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.36 20.2v-5.38h1.79V22H3v-7.18h1.8v5.38h12.56zM6.77 14.32l.37-1.76 8.79 1.85-.37 1.76-8.79-1.85zm1.16-4.21l.76-1.61 8.14 3.79-.76 1.62-8.14-3.8zm2.26-3.99l1.15-1.38 6.9 5.76-1.15 1.37-6.9-5.75zM14.64 2l5.49 7.41-1.45 1.07L13.2 3.07 14.64 2zM6.59 18.41v-1.8h8.98v1.8H6.59z"/></svg>
+                <span>Stack Overflow</span>
               </a>
 
               {/* daily.dev */}

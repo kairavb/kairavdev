@@ -104,16 +104,47 @@ export default function ProjectsPage() {
   );
 }
 
+const FEATURED_PROJECTS = new Set([
+  "Cloud-Native AI Deployment Platform",
+  "Scalable URL Shortening Service",
+  "SpotterAI — Fleet Safety",
+  "Server Pulse",
+]);
+
+/* Colorful "BEST" highlight for featured projects */
+function BestBadge() {
+  return (
+    <span
+      style={{
+        alignItems: "center",
+        background: "linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6)",
+        borderRadius: "3px",
+        color: "#ffffff",
+        display: "inline-flex",
+        fontSize: "8px",
+        fontWeight: 700,
+        gap: "3px",
+        letterSpacing: "0.08em",
+        padding: "3px 7px",
+        whiteSpace: "nowrap",
+      }}
+    >
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+      BEST
+    </span>
+  );
+}
+
 const projectCardMeta: Record<string, { brandColor: string; bgGradient: string; stars: string }> = {
   "Cloud-Native AI Deployment Platform": {
     brandColor: "#059669",
     bgGradient: "linear-gradient(135deg, rgba(5, 150, 105, 0.16) 0%, rgba(6, 78, 59, 0.22) 100%)",
-    stars: "",
+    stars: "BEST",
   },
   "Scalable URL Shortening Service": {
     brandColor: "#0284c7",
     bgGradient: "linear-gradient(135deg, rgba(2, 132, 199, 0.16) 0%, rgba(12, 74, 110, 0.22) 100%)",
-    stars: "",
+    stars: "BEST",
   },
   "Linux Command-Line Assistant": {
     brandColor: "#06b6d4",
@@ -153,6 +184,21 @@ const projectCardMeta: Record<string, { brandColor: string; bgGradient: string; 
   "CP Practice Game": {
     brandColor: "#0891b2",
     bgGradient: "linear-gradient(135deg, rgba(8, 145, 178, 0.16) 0%, rgba(14, 116, 144, 0.22) 100%)",
+    stars: "",
+  },
+  "Server Pulse": {
+    brandColor: "#10b981",
+    bgGradient: "linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(6, 95, 70, 0.22) 100%)",
+    stars: "BEST",
+  },
+  "SpotterAI — Fleet Safety": {
+    brandColor: "#e11d48",
+    bgGradient: "linear-gradient(135deg, rgba(225, 29, 72, 0.16) 0%, rgba(136, 19, 55, 0.22) 100%)",
+    stars: "BEST",
+  },
+  "Smart Helmet": {
+    brandColor: "#d97706",
+    bgGradient: "linear-gradient(135deg, rgba(217, 119, 6, 0.16) 0%, rgba(120, 53, 15, 0.22) 100%)",
     stars: "",
   },
 };
@@ -511,6 +557,42 @@ function CadProjects() {
       tech: ["Python", "Web"],
       link: "https://github.com/kairavb/dsaplatform",
     },
+    {
+      id: "PRJ-11",
+      name: "Server Pulse",
+      status: "OSS",
+      description: [
+        "An AI-powered log analyzer for Linux servers, built on the RocketRide pipeline engine.",
+        "Parses raw server logs and runs LLM-driven analysis to surface errors and anomalies.",
+        "Turns noisy syslogs into readable, actionable summaries for faster debugging."
+      ],
+      tech: ["TypeScript", "AI", "Linux", "RocketRide"],
+      link: "https://github.com/kairavb/server-pulse",
+    },
+    {
+      id: "PRJ-12",
+      name: "SpotterAI — Fleet Safety",
+      status: "PROD",
+      description: [
+        "An AI dashcam fleet-safety monitoring dashboard that flags risky driving events from vehicle camera feeds.",
+        "Full-stack app with a Python backend for AI inference and a web dashboard for fleet oversight.",
+        "Built as an assignment for Spotter AI and deployed live on Vercel."
+      ],
+      tech: ["Python", "AI", "React", "Vercel"],
+      link: "https://spotterai-fullstack.vercel.app/",
+    },
+    {
+      id: "PRJ-13",
+      name: "Smart Helmet",
+      status: "OSS",
+      description: [
+        "An IoT smart helmet with embedded C++ firmware focused on rider safety.",
+        "Reads from onboard sensors to detect hazard conditions and trigger alerts.",
+        "A hands-on hardware and firmware project in connected safety devices."
+      ],
+      tech: ["C++", "Arduino", "IoT"],
+      link: "https://github.com/kairavb/smart-helmet",
+    },
   ];
 
   return (
@@ -625,6 +707,7 @@ function CadProjects() {
                           >
                             {prj.status}
                           </span>
+                          {FEATURED_PROJECTS.has(prj.name) && <BestBadge />}
                         </div>
                         <span style={{ fontSize: "11px", color: "var(--nav-link)", letterSpacing: "0.05em" }}>{prj.id}</span>
                       </div>
